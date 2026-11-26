@@ -1,0 +1,69 @@
+# ============================================================
+# JobMatch AI — Python dependencies
+# Install with: pip install -r requirements.txt --break-system-packages
+# ============================================================
+
+# --- Web framework (backend/) ---
+fastapi==0.115.6
+uvicorn[standard]==0.34.0          # ASGI server to run FastAPI
+python-multipart==0.0.20           # required for file uploads (resume upload endpoint)
+pydantic==2.10.4                   # request/response schemas
+email-validator==2.3.0             # backs Pydantic's EmailStr (email validation)
+
+# --- Auth & persistence (backend/) ---
+sqlalchemy==2.0.43                 # ORM for users + stored resumes
+pyjwt==2.13.0                      # JWT issuing/verification for access tokens
+bcrypt==5.0.0                      # password hashing (used directly, not via passlib)
+
+# --- LangChain core + integrations ---
+langchain
+langchain-community
+langchain-core
+langchain-google-genai
+google-genai          
+
+
+# --- Vector store ---
+chromadb==0.5.23
+langchain-chroma
+# qdrant-client==1.12.1            # uncomment if you switch to Qdrant instead of Chroma
+
+# --- Keyword search (BM25) ---
+rank-bm25==0.2.2
+
+# --- Embeddings / reranking (local, free option) ---
+sentence-transformers==3.3.1       # for local embeddings + CrossEncoder reranker
+torch==2.7.1                       # required by sentence-transformers
+
+
+
+# --- Document parsing (resumes + job postings) ---
+pymupdf==1.25.2                    # PDF parsing (fast, handles most resumes)
+pdfplumber==0.11.4                 # fallback PDF parser, better table extraction
+python-pptx==1.0.2                 # PPT parsing (if you ever add slide-based notes)
+python-docx==1.1.2                 # DOCX resume parsing
+
+# --- Scheduling (real-time ingestion) ---
+apscheduler==3.11.0
+
+# --- HTTP requests (calling job APIs) ---
+requests==2.32.3
+httpx==0.28.1                      # async HTTP, used internally by FastAPI/OpenAI clients
+
+# --- Observability ---
+langsmith
+
+# --- Environment / config management ---
+python-dotenv==1.0.1
+
+# --- Eval / data handling ---
+pandas==2.2.3
+numpy==1.26.4
+scikit-learn==1.6.0                 # for precision@k / recall@k calculations
+
+# --- MCP (Model Context Protocol) server, optional polish layer ---
+mcp==1.2.0
+
+# --- Dev/testing (optional but good practice) ---
+pytest==8.3.4
+black==24.10.0

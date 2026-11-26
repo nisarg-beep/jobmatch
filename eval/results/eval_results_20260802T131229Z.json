@@ -1,0 +1,15 @@
+{
+  "k": 10,
+  "num_queries": 8,
+  "baseline": {
+    "precision_at_k": 0.07500000000000001,
+    "recall_at_k": 0.18055555555555555,
+    "num_queries": 8
+  },
+  "full_pipeline": {
+    "precision_at_k": 0.15,
+    "recall_at_k": 0.2638888888888889,
+    "num_queries": 8
+  },
+  "precision_improvement_pct": 99.99999999999997
+}

@@ -1,0 +1,821 @@
+/* ============================================================
+   JobMatch AI — design tokens
+   Direction: a quiet "signal panel" feel — like a radar/matching
+   instrument, not a generic SaaS dashboard. Ink background, warm
+   signal-amber for matches/scores, a monospace face reserved
+   specifically for numbers (scores, percentages) so they read as
+   measured data rather than decoration.
+   ============================================================ */
+   @import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap");
+   
+   :root {
+    --ink-950: #12141a;
+    --ink-900: #181b23;
+    --ink-800: #20242f;
+    --ink-700: #2a2f3d;
+    --ink-600: #3a4053;
+    --fog-300: #9aa1b5;
+    --fog-100: #e4e6ee;
+    --signal-amber: #e8a944;
+    --signal-amber-dim: #8a6a3a;
+    --signal-red: #d9695f;
+    --signal-green: #6fae7f;
+  
+    --font-display: "Fraunces", Georgia, serif;
+    --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: "IBM Plex Mono", "SF Mono", monospace;
+  
+    --radius-sm: 6px;
+    --radius-md: 10px;
+  }
+  
+  .resume-upload__result {
+    max-height: 80vh;      /* cap the whole card */
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .resume-upload__result-body {
+    overflow-y: auto;      /* scrolls internally instead of growing the page */
+    max-height: 65vh;
+    overscroll-behavior: contain;
+  }
+  
+  .resume-upload__result--collapsed {
+    max-height: none;
+  }
+  
+  .resume-upload__header-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .chat-window, .skills-panel {
+    height: 100%;        /* or a fixed value like 600px */
+    max-height: 80vh;    /* never exceeds viewport */
+    overflow-y: auto;
+    overscroll-behavior: contain; /* stops scroll from bubbling to page */
+  }
+  .chat-window {
+    display: flex;
+    flex-direction: column;
+    height: 100%;          /* or a fixed value, e.g. 600px */
+    max-height: 80vh;
+  }
+  
+  .chat-window__messages {
+    flex: 1;
+    overflow-y: auto;              /* this is the missing piece */
+    overscroll-behavior: contain;  /* stops scroll from bubbling to the page */
+    min-height: 0;                 /* required in flex children for overflow to work */
+  }
+  
+  .chat-window__input-row {
+    flex-shrink: 0;   /* keeps the input pinned at the bottom, not pushed off */
+  }
+  .chat-window__input-row {
+    flex-shrink: 0;   /* keep your existing line */
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border-top: 1px solid #2a2a35; /* adjust to match your theme's divider color */
+  }
+  
+  .chat-window__input {
+    flex: 1;
+    resize: none;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    line-height: 1.4;
+    border-radius: 8px;
+    border: 1px solid #333;
+    background: #1a1a22;   /* match your dark bubble background */
+    color: #fff;
+    font: inherit;
+  }
+  
+  .chat-window__input:focus {
+    outline: none;
+    border-color: #f2b544; /* your accent color from the screenshot */
+  }
+  
+  .chat-window__send-button {
+    height: 40px;
+    padding: 0 16px;
+    border-radius: 8px;
+    border: none;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  
+  .chat-window__send-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  
+  * {
+    box-sizing: border-box;
+  }
+  
+  body {
+    margin: 0;
+    background: var(--ink-950);
+    color: var(--fog-100);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  
+  button {
+    font-family: inherit;
+    cursor: pointer;
+  }
+  
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  
+  /* ---------- App shell ---------- */
+  
+  .app {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .app__header {
+    padding: 28px 32px 20px;
+    border-bottom: 1px solid var(--ink-700);
+  }
+  
+  .app__title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.6rem;
+    margin: 0 0 4px;
+    letter-spacing: -0.01em;
+  }
+  
+  .app__subtitle {
+    margin: 0;
+    color: var(--fog-300);
+    font-size: 0.92rem;
+  }
+  
+  .app__layout {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    min-height: 0;
+  }
+  
+  @media (max-width: 760px) {
+    .app__layout {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  .app__sidebar {
+    border-right: 1px solid var(--ink-700);
+    padding: 24px;
+    background: var(--ink-900);
+  }
+  
+  .app__main {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 0 24px 24px;
+  }
+  
+  .app__tabs {
+    display: flex;
+    gap: 4px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--ink-700);
+  }
+  
+  .app__tab {
+    background: none;
+    border: none;
+    color: var(--fog-300);
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+  }
+  
+  .app__tab--active {
+    background: var(--ink-800);
+    color: var(--signal-amber);
+  }
+  
+  /* ---------- Search view ---------- */
+  
+  .app__search-view {
+    padding-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 0;
+    overflow-y: auto;
+  }
+  
+  .app__search-form {
+    display: flex;
+    gap: 8px;
+  }
+  
+  .app__search-input {
+    flex: 1;
+    background: var(--ink-800);
+    border: 1px solid var(--ink-600);
+    color: var(--fog-100);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    font-size: 0.92rem;
+  }
+  
+  .app__search-input:focus-visible {
+    outline: 2px solid var(--signal-amber);
+    outline-offset: 1px;
+  }
+  
+  .app__search-button {
+    background: var(--signal-amber);
+    color: var(--ink-950);
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 10px 18px;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  
+  .app__search-error {
+    color: var(--signal-red);
+    font-size: 0.88rem;
+  }
+  
+  .app__search-results {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  /* ---------- Resume upload ---------- */
+  
+  .resume-upload__button {
+    width: 100%;
+    background: var(--ink-800);
+    border: 1px dashed var(--ink-600);
+    color: var(--fog-100);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+  
+  .resume-upload__button--secondary {
+    border-style: solid;
+    margin-top: 10px;
+  }
+  
+  .resume-upload__status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--fog-300);
+    font-size: 0.88rem;
+  }
+  
+  .resume-upload__spinner {
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--ink-600);
+    border-top-color: var(--signal-amber);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  
+  .resume-upload__error p {
+    color: var(--signal-red);
+    font-size: 0.85rem;
+    margin: 0 0 4px;
+  }
+  
+  .resume-upload__result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  
+  .resume-upload__filename {
+    font-size: 0.85rem;
+    color: var(--fog-300);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  
+  .resume-upload__link-button {
+    background: none;
+    border: none;
+    color: var(--signal-amber);
+    font-size: 0.8rem;
+    padding: 0;
+  }
+  
+  .resume-upload__facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 0 0 14px;
+  }
+  
+  .resume-upload__facts dt {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--fog-300);
+    margin-bottom: 2px;
+  }
+  
+  .resume-upload__facts dd {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+  }
+  
+  .resume-upload__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  
+  .resume-upload__tag {
+    background: var(--ink-800);
+    border: 1px solid var(--ink-600);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.76rem;
+    color: var(--fog-100);
+  }
+  
+  /* ---------- Chat window ---------- */
+  
+  .chat-window {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding-top: 16px;
+  }
+  
+  .chat-window__messages {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 8px 4px 16px;
+  }
+  
+  .chat-message {
+    display: flex;
+  }
+  
+  .chat-message--user {
+    justify-content: flex-end;
+  }
+  
+  .chat-message--assistant {
+    justify-content: flex-start;
+  }
+  
+  .chat-message__bubble {
+    max-width: 72%;
+    padding: 10px 14px;
+    border-radius: var(--radius-md);
+    font-size: 0.92rem;
+    line-height: 1.45;
+    white-space: pre-wrap;
+  }
+  
+  .chat-message--user .chat-message__bubble {
+    background: var(--signal-amber);
+    color: var(--ink-950);
+    border-bottom-right-radius: 2px;
+  }
+  
+  .chat-message--assistant .chat-message__bubble {
+    background: var(--ink-800);
+    border: 1px solid var(--ink-700);
+    border-bottom-left-radius: 2px;
+  }
+  
+  .chat-message--error .chat-message__bubble {
+    border-color: var(--signal-red);
+    color: var(--signal-red);
+  }
+  
+  .chat-message__bubble--typing {
+    display: flex;
+    gap: 4px;
+    padding: 14px;
+  }
+  
+  .chat-message__bubble--typing span {
+    width: 6px;
+    height: 6px;
+    background: var(--fog-300);
+    border-radius: 50%;
+    animation: pulse 1.2s infinite ease-in-out;
+  }
+  
+  .chat-message__bubble--typing span:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+  .chat-message__bubble--typing span:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+  
+  @keyframes pulse {
+    0%, 80%, 100% { opacity: 0.3; transform: scale(0.8); }
+    40% { opacity: 1; transform: scale(1); }
+  }
+  
+  .chat-window__input-row {
+    display: flex;
+    gap: 8px;
+    border-top: 1px solid var(--ink-700);
+    padding-top: 12px;
+  }
+  
+  .chat-window__input {
+    flex: 1;
+    resize: none;
+    background: var(--ink-800);
+    border: 1px solid var(--ink-600);
+    color: var(--fog-100);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    font-family: inherit;
+    font-size: 0.92rem;
+  }
+  
+  .chat-window__input:focus-visible {
+    outline: 2px solid var(--signal-amber);
+    outline-offset: 1px;
+  }
+  
+  .chat-window__send-button {
+    background: var(--signal-amber);
+    color: var(--ink-950);
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 0 20px;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  
+  /* ---------- Job card ---------- */
+  
+  .job-card {
+    background: var(--ink-900);
+    border: 1px solid var(--ink-700);
+    border-radius: var(--radius-md);
+    padding: 16px 18px;
+  }
+  
+  .job-card__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  
+  .job-card__title {
+    margin: 0 0 2px;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  
+  .job-card__meta {
+    margin: 0;
+    color: var(--fog-300);
+    font-size: 0.84rem;
+  }
+  
+  .job-card__match-badge {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    background: var(--ink-800);
+    border: 1px solid var(--signal-amber-dim);
+    color: var(--signal-amber);
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  
+  .job-card__snippet {
+    color: var(--fog-300);
+    font-size: 0.86rem;
+    line-height: 1.5;
+    margin: 10px 0 14px;
+  }
+  
+  .job-card__actions {
+    display: flex;
+    gap: 10px;
+  }
+  
+  .job-card__link {
+    font-size: 0.84rem;
+    font-weight: 500;
+    border-radius: var(--radius-sm);
+    padding: 7px 14px;
+    border: 1px solid var(--ink-600);
+    text-decoration: none;
+    background: none;
+    color: var(--fog-100);
+  }
+  
+  .job-card__link--primary {
+    background: var(--signal-amber);
+    color: var(--ink-950);
+    border: none;
+  }
+  
+  .job-card__error {
+    color: var(--signal-red);
+    font-size: 0.82rem;
+    margin-top: 8px;
+  }
+  
+  .job-card__fit-result {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--ink-700);
+  }
+  
+  .job-card__fit-score {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  
+  .job-card__fit-score-number {
+    font-family: var(--font-mono);
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: var(--signal-green);
+  }
+  
+  .job-card__fit-score-label {
+    color: var(--fog-300);
+    font-size: 0.8rem;
+  }
+  
+  .job-card__fit-summary {
+    font-size: 0.86rem;
+    color: var(--fog-100);
+    margin: 0 0 10px;
+  }
+  
+  .job-card__gap-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  
+  .job-card__gap-label {
+    font-size: 0.76rem;
+    color: var(--fog-300);
+    margin-right: 2px;
+  }
+  
+  .job-card__gap-tag {
+    background: rgba(217, 105, 95, 0.12);
+    border: 1px solid var(--signal-red);
+    color: var(--signal-red);
+    border-radius: 999px;
+    padding: 3px 9px;
+    font-size: 0.74rem;
+  }
+  .skills-panel-body {
+    overflow-y: auto;
+    max-height: 70vh;
+  }
+  .skills-panel.collapsed .skills-panel-body {
+    display: none;
+  }
+
+  /* ---------- Auth screen ---------- */
+
+  .auth {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: var(--ink-950);
+  }
+
+  .auth__card {
+    width: 100%;
+    max-width: 380px;
+    background: var(--ink-900);
+    border: 1px solid var(--ink-700);
+    border-radius: var(--radius-md);
+    padding: 28px 24px 22px;
+  }
+
+  .auth__title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.5rem;
+    margin: 0 0 4px;
+    letter-spacing: -0.01em;
+  }
+
+  .auth__subtitle {
+    margin: 0 0 20px;
+    color: var(--fog-300);
+    font-size: 0.88rem;
+    line-height: 1.45;
+  }
+
+  .auth__tabs {
+    display: flex;
+    gap: 4px;
+    padding: 3px;
+    background: var(--ink-950);
+    border: 1px solid var(--ink-700);
+    border-radius: var(--radius-sm);
+    margin-bottom: 18px;
+  }
+
+  .auth__tab {
+    flex: 1;
+    background: none;
+    border: none;
+    color: var(--fog-300);
+    font-size: 0.86rem;
+    font-weight: 500;
+    padding: 7px 10px;
+    border-radius: 4px;
+  }
+
+  .auth__tab--active {
+    background: var(--ink-800);
+    color: var(--signal-amber);
+  }
+
+  .auth__form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .auth__field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .auth__label {
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--fog-300);
+  }
+
+  .auth__optional {
+    text-transform: none;
+    letter-spacing: 0;
+    opacity: 0.7;
+  }
+
+  .auth__input {
+    background: var(--ink-800);
+    border: 1px solid var(--ink-600);
+    color: var(--fog-100);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 0.92rem;
+  }
+
+  .auth__input:focus-visible {
+    outline: 2px solid var(--signal-amber);
+    outline-offset: 1px;
+  }
+
+  .auth__error {
+    color: var(--signal-red);
+    font-size: 0.85rem;
+    margin: 0;
+  }
+
+  .auth__submit {
+    background: var(--signal-amber);
+    color: var(--ink-950);
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 11px 18px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-top: 2px;
+  }
+
+  .auth__footnote {
+    margin: 16px 0 0;
+    font-size: 0.84rem;
+    color: var(--fog-300);
+    text-align: center;
+  }
+
+  .auth__link {
+    background: none;
+    border: none;
+    color: var(--signal-amber);
+    font-size: 0.84rem;
+    padding: 0;
+    font-family: inherit;
+  }
+
+  /* ---------- App header / account ---------- */
+
+  .app__header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .app__account {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .app__account-name {
+    font-size: 0.85rem;
+    color: var(--fog-300);
+    max-width: 220px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .app__logout {
+    background: none;
+    border: 1px solid var(--ink-600);
+    color: var(--fog-100);
+    border-radius: var(--radius-sm);
+    padding: 6px 12px;
+    font-size: 0.82rem;
+  }
+
+  .app__logout:hover {
+    border-color: var(--signal-amber);
+    color: var(--signal-amber);
+  }
+
+  @media (max-width: 620px) {
+    .app__header-row {
+      flex-direction: column;
+      gap: 10px;
+    }
+  }
+
+  /* ---------- Resume: hints + saved state ---------- */
+
+  .resume-upload__hint {
+    margin: 10px 0 0;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: var(--fog-300);
+  }
+
+  .resume-upload__saved {
+    margin: 12px 0 0;
+    font-size: 0.76rem;
+    color: var(--signal-green);
+  }
+
+  .resume-upload__link-button--danger {
+    color: var(--signal-red);
+  }

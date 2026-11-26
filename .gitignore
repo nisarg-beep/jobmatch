@@ -1,0 +1,13 @@
+.env
+
+venv
+pycache
+
+node_modules
+
+# --- User data & secrets (never commit these) ---
+# The SQLite database holds user accounts and their stored resumes.
+data/app.db
+data/app.db-journal
+# The auto-generated JWT signing key. If this leaks, anyone can forge tokens.
+data/.jwt_secret
